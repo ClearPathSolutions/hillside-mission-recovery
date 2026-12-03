@@ -64,8 +64,6 @@ export default function ContactPage() {
             })}
           </div>
 
-          <CorrespondenceDisclaimer variant="full" className="mt-8" />
-
           {/* Form + map */}
           <div className="mt-8 grid gap-8 lg:grid-cols-2">
             <div className="reveal card p-7 md:p-9">
@@ -89,6 +87,8 @@ export default function ContactPage() {
               />
             </div>
           </div>
+
+          <CorrespondenceDisclaimer variant="full" className="mt-10" />
         </div>
       </section>
     </>
