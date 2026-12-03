@@ -70,7 +70,7 @@ const slugify = (s: string) =>
  * The page body with its fields merged, read at build time. The templates'
  * internal links are written slashed (/privacy-policy/); this site's routes
  * have none, so they are rewritten to the canonical form. Each H2 gets an id
- * for the sidebar's "On this page" list. An unknown field or a leftover
+ * (unless it already has one) for the sidebar's "On this page" list. An unknown field or a leftover
  * {{TOKEN}} fails the build rather than shipping.
  */
 export function legalPageBody(slug: LegalSlug): { html: string; toc: TocItem[] } {
@@ -79,7 +79,12 @@ export function legalPageBody(slug: LegalSlug): { html: string; toc: TocItem[] }
     // Header comment is dev notes, not page content.
     .replace(/^\s*<!--[\s\S]*?-->\s*/, "")
     .replace(/href="\/(privacy-policy|notice-of-privacy-practices|sms-terms)\/"/g, 'href="/$1"')
-    .replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, text: string) => `<h2 id="${slugify(text)}">${text}</h2>`)
+    // An H2 that already carries an id keeps it (the correspondence disclaimer's
+    // #electronic-communications-disclaimer is linked from the footer).
+    .replace(
+      /<h2(?: id="([^"]+)")?>([\s\S]*?)<\/h2>/g,
+      (_m, id: string | undefined, text: string) => `<h2 id="${id ?? slugify(text)}">${text}</h2>`,
+    )
     .replace(/\{\{([A-Z_]+)\}\}/g, (token, name: string) => {
       if (!(name in FIELDS)) throw new Error(`data/legal/${slug}.html: unknown merge field ${token}`);
       return FIELDS[name];

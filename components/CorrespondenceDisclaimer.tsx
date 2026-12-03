@@ -1,7 +1,9 @@
 /**
  * Electronic communications & formal correspondence disclaimer.
- * The copy lives here once; render it compact (footer small print) or full
- * (contact page notice). Text is legal copy: do not reword.
+ * The copy lives here for the full notice (contact page). The Terms of Service
+ * carries the same text as a section (#electronic-communications-disclaimer) in
+ * data/legal/terms-of-service.html; the footer links there. Keep both in sync.
+ * Text is legal copy: do not reword.
  */
 export const DISCLAIMER_HEADING = "Electronic Communications & Formal Correspondence Disclaimer";
 
@@ -13,37 +15,19 @@ export const DISCLAIMER_PARAGRAPHS = [
 ];
 
 export default function CorrespondenceDisclaimer({
-  variant = "full",
-  headingLevel = 2,
   className = "",
 }: {
-  variant?: "compact" | "full";
-  headingLevel?: 2 | 3;
+  /** Only the full notice remains; the footer now links to the ToS section. */
+  variant?: "full";
   className?: string;
 }) {
-  const id = `correspondence-disclaimer-${variant}`;
-  const Heading = headingLevel === 3 ? "h3" : "h2";
-
-  if (variant === "compact") {
-    return (
-      <aside aria-labelledby={id} className={`text-xs leading-relaxed text-cream/65 ${className}`}>
-        <Heading id={id} className="font-sans text-xs font-semibold uppercase tracking-widest text-white/90">
-          {DISCLAIMER_HEADING}
-        </Heading>
-        <div className="mt-3 space-y-2">
-          {DISCLAIMER_PARAGRAPHS.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
-        </div>
-      </aside>
-    );
-  }
+  const id = "correspondence-disclaimer-full";
 
   return (
     <section aria-labelledby={id} className={`card border-l-4 border-l-teal p-7 md:p-9 ${className}`}>
-      <Heading id={id} className="text-2xl md:text-3xl">
+      <h2 id={id} className="text-2xl md:text-3xl">
         {DISCLAIMER_HEADING}
-      </Heading>
+      </h2>
       <div className="mt-4 space-y-4 leading-relaxed text-ink/80">
         {DISCLAIMER_PARAGRAPHS.map((p) => (
           <p key={p.slice(0, 24)}>{p}</p>

@@ -5,7 +5,7 @@ import { jointCommissionSeal } from "@/lib/media";
 import { IconLinkedIn, IconInstagram, IconFacebook } from "@/components/Icons";
 import { footerNav } from "@/lib/nav";
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from "@/lib/editorial";
-import CorrespondenceDisclaimer from "@/components/CorrespondenceDisclaimer";
+import { DISCLAIMER_HEADING } from "@/components/CorrespondenceDisclaimer";
 
 export default function Footer() {
   const year = 2026;
@@ -159,11 +159,11 @@ export default function Footer() {
       </div>
 
       <div className="container-x pb-12">
-        <CorrespondenceDisclaimer
-          variant="compact"
-          headingLevel={3}
-          className="max-w-4xl border-t border-white/10 pt-8"
-        />
+        <p className="border-t border-white/10 pt-8 text-xs text-cream/50">
+          <Link href="/terms-of-service#electronic-communications-disclaimer" className="hover:text-cream">
+            {DISCLAIMER_HEADING}
+          </Link>
+        </p>
       </div>
 
       {/* Bottom bar */}
