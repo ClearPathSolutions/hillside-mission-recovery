@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { facilityFoyer } from "@/lib/media";
 import PageHero from "@/components/PageHero";
 import LeadForm from "@/components/LeadForm";
+import CorrespondenceDisclaimer from "@/components/CorrespondenceDisclaimer";
 import { IconPhone, IconMail, IconPin, IconClock } from "@/components/Icons";
 
 const description =
@@ -62,6 +63,8 @@ export default function ContactPage() {
               );
             })}
           </div>
+
+          <CorrespondenceDisclaimer variant="full" className="mt-8" />
 
           {/* Form + map */}
           <div className="mt-8 grid gap-8 lg:grid-cols-2">

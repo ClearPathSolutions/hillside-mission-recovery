@@ -5,6 +5,7 @@ import { jointCommissionSeal } from "@/lib/media";
 import { IconLinkedIn, IconInstagram, IconFacebook } from "@/components/Icons";
 import { footerNav } from "@/lib/nav";
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from "@/lib/editorial";
+import CorrespondenceDisclaimer from "@/components/CorrespondenceDisclaimer";
 
 export default function Footer() {
   const year = 2026;
@@ -155,6 +156,14 @@ export default function Footer() {
             </ul>
           </div>
         ))}
+      </div>
+
+      <div className="container-x pb-12">
+        <CorrespondenceDisclaimer
+          variant="compact"
+          headingLevel={3}
+          className="max-w-4xl border-t border-white/10 pt-8"
+        />
       </div>
 
       {/* Bottom bar */}
