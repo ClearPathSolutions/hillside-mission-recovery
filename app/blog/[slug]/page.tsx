@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getClarionPost, getClarionPosts, clarionCategory, processBodyHtml, coverAlt, ownOrigin } from "@/lib/clarion";
-import { getAllPosts, getDoc, metaTitle, EDITORIAL_TEAM, type Byline } from "@/lib/content";
+import { getAllPosts, getDoc, blogPostTitle, EDITORIAL_TEAM, type Byline } from "@/lib/content";
+import { defaultOgImage } from "@/lib/media";
 import { resolveReviewer, reviewerSchema } from "@/lib/reviewer";
 import { cleanCmsHtml } from "@/lib/cmsHtml";
 import { isOptimizableImage } from "@/lib/image-hosts";
@@ -25,16 +26,26 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getClarionPost(slug);
   if (!post) return {};
-  const title = post.seo_meta?.title || post.title;
+  // Clarion meta_title when set, else the H1; brand only within 60 chars
+  // (ClickUp 1dfjb8tm5yn). Same string for <title>, og: and twitter:.
+  const title = blogPostTitle(post.title, post.seo_meta?.title);
   const description = post.seo_meta?.description || post.excerpt;
+  const image = post.cover_image_url ? ownOrigin(post.cover_image_url) : undefined;
   return {
-    title: metaTitle(title),
+    title: { absolute: title },
     description,
     openGraph: {
       title,
       description,
-      images: post.cover_image_url ? [{ url: ownOrigin(post.cover_image_url), alt: coverAlt(post) }] : undefined,
+      images: image ? [{ url: image, alt: coverAlt(post) }] : undefined,
       type: "article",
+    },
+    // The layout's twitter block hard-codes the homepage title; restate it here.
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image ?? defaultOgImage],
     },
     alternates: { canonical: `/blog/${slug}` },
   };

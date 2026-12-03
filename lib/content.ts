@@ -330,6 +330,25 @@ export function metaTitle(title: string): string | { absolute: string } {
   return t;
 }
 
+/** Longest blog-post <title> we aim for (ClickUp 1dfjb8tm5yn). */
+export const BLOG_TITLE_MAX = 60;
+
+/**
+ * Finished <title> for a blog post (also og:title / twitter:title): the SEO
+ * title when set, else the H1. Any brand already on it is stripped, then
+ * " | Hillside Mission" or " | Hillside" is added, whichever keeps it within
+ * 60 chars, else none. Never truncated, never "…". Pages keep metaTitle().
+ */
+export function blogPostTitle(h1: string, seoTitle?: string | null): string {
+  const base = (seoTitle?.trim() || h1)
+    .replace(/\s*[|–—-]\s*Hillside( Mission( Recovery)?)?\s*$/i, "")
+    .trim();
+  for (const suffix of [TITLE_SUFFIX, " | Hillside"]) {
+    if ((base + suffix).length <= BLOG_TITLE_MAX) return base + suffix;
+  }
+  return base;
+}
+
 /** Every staff profile document, for cross-links between bios. */
 export function getStaffDocs(): Doc[] {
   return Object.values(docs).filter((d) => d.type === "staff");
