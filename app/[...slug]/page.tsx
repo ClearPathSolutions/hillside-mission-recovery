@@ -9,6 +9,7 @@ import {
   deriveCategory,
   NOINDEX_SLUGS,
   metaTitle,
+  blogPostTitle,
   getStaffDocs,
   getByline,
   type Byline,
@@ -39,10 +40,22 @@ export async function generateMetadata({
   const { slug } = await params;
   const doc = getDoc(slug.join("/"));
   if (!doc) return {};
-  const title = doc.seoTitle ?? doc.title;
+  // Posts: 60-char blog rule (ClickUp 1dfjb8tm5yn). Pages keep metaTitle().
+  const isPost = doc.type === "post";
+  const title = isPost ? blogPostTitle(doc.title, doc.seoTitle) : doc.seoTitle ?? doc.title;
   return {
-    title: metaTitle(title),
+    title: isPost ? { absolute: title } : metaTitle(title),
     description: doc.description || doc.excerpt,
+    ...(isPost
+      ? {
+          twitter: {
+            card: "summary_large_image" as const,
+            title,
+            description: doc.description || doc.excerpt,
+            images: [doc.ogImage || defaultOgImage],
+          },
+        }
+      : {}),
     openGraph: {
       title,
       description: doc.description || doc.excerpt,
