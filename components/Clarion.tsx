@@ -19,8 +19,7 @@ export default function Clarion() {
 
   // The chat bubble is not needed at first paint, and as a <script> in <head>
   // it competed with the hero image for bandwidth on a throttled connection.
-  // Loaded on the first real input instead, with a fallback timer, mirroring
-  // components/GtmLoader.tsx.
+  // Loaded on the first real input instead, with a fallback timer.
   useEffect(() => {
     let loaded = false;
     let timer: ReturnType<typeof setTimeout>;

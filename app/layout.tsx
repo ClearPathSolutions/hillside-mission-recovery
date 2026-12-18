@@ -6,7 +6,6 @@ import { defaultOgImage } from "@/lib/media";
 import { editorialPolicyReady, EDITORIAL_POLICY_URL, CORRECTIONS_ANCHOR } from "@/lib/editorial";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import GtmLoader from "@/components/GtmLoader";
 import Reveal from "@/components/Reveal";
 import Clarion from "@/components/Clarion";
 import SessionTracker from "@/components/SessionTracker";
@@ -113,19 +112,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script async src={site.widgets.ctmScript}></script>
       </head>
       <body>
-        {/* Google Tag Manager — see components/GtmLoader.tsx for why this
-            loads on interaction rather than through next/script. */}
-        <GtmLoader id={site.widgets.gtmId} />
-        {/* GTM fallback for no-JS clients. Must be the first thing in <body>. */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${site.widgets.gtmId}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
-          />
-        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

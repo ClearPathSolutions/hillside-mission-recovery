@@ -43,10 +43,6 @@ export const site = {
       api: "https://api.clarionlabs.ai",
       blogEmbed: "https://www.clarionlabs.ai/blog-embed.v1.js",
     },
-    // Google Tag Manager container. Tags added inside the GTM UI load their own
-    // third-party origins, which the CSP in next.config.mjs must also allow —
-    // see the GOOGLE constant there.
-    gtmId: "GTM-NLPN34C5",
     // CallTrackingMetrics. Absolute https, not protocol-relative: the swap
     // script must never be fetched over http from an https page.
     // Account 264810 serves the whole facility fleet — do not change the id
