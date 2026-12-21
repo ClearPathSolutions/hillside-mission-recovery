@@ -6,9 +6,8 @@
  * Inside `<li id="refN">` only, an <a> whose visible text is its own href
  * (ignoring a trailing slash) takes the citation before " - " as its text, and
  * the " - https://…" tail goes:
- *   <li id="ref2"><p><a href="https://nida.nih.gov">NIDA. Supporting research…</a>.</p></li>
- * (a citation's closing period sits after the link, the shape Clarion uses on
- * this site's other posts). With no citation text, the domain (nida.nih.gov)
+ *   <li id="ref2"><p><a href="https://nida.nih.gov">NIDA. Supporting research…</a></p></li>
+ * The citation becomes the link text verbatim. With no citation text, the domain (nida.nih.gov)
  * becomes the link text. Attributes (rel/target) are kept, the li id is kept
  * so in-text [n] (#refN) anchors still land, and links anywhere else in the
  * body are untouched.
@@ -51,11 +50,7 @@ function fixItem(inner: string): string {
     const p = before.match(PREFIX);
     const citation = p ? p[2].trim() : "";
     if (p && stripTags(citation).trim() && !/<\/?a\b/i.test(citation)) {
-      // "…Edition." → <a>…Edition</a>. (no period doubled if one follows)
-      const dot = /\.$/.test(citation) && !/\.\.\.$/.test(citation);
-      const linkText = dot ? citation.slice(0, -1) : citation;
-      const tail = dot && !/^\s*\./.test(after) ? "." : "";
-      return `${p[1]}<a${attrs}>${linkText}</a>${tail}` + fixItem(after);
+      return `${p[1]}<a${attrs}>${citation}</a>` + fixItem(after);
     }
     // No citation before the link: name the source by its domain.
     inner = `${before}<a${attrs}>${domainOf(href)}</a>${after}`;
