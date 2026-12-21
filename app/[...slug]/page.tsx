@@ -25,6 +25,7 @@ import PostCard from "@/components/PostCard";
 import { InsuranceBand, HelpBand } from "@/components/CTABands";
 import { IconClock, IconArrow } from "@/components/Icons";
 import ArticleByline from "@/components/ArticleByline";
+import { h1For } from "@/lib/h1-overrides";
 
 export const dynamicParams = false;
 
@@ -145,7 +146,7 @@ function ArticlePage({ doc }: { doc: Doc }) {
           <span className="rounded-full bg-teal/20 px-3 py-1 text-xs font-semibold text-teal-bright">
             {category}
           </span>
-          <h1 className="mt-4 max-w-4xl text-3xl leading-[1.08] md:text-5xl">{doc.title}</h1>
+          <h1 className="mt-4 max-w-4xl text-3xl leading-[1.08] md:text-5xl">{h1For(doc.slug, doc.title)}</h1>
           <div className="max-w-4xl text-cream/85">
             <ArticleByline byline={byline} />
           </div>

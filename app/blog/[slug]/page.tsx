@@ -7,6 +7,8 @@ import { getAllPosts, getDoc, blogPostTitle, EDITORIAL_TEAM, type Byline } from 
 import { defaultOgImage } from "@/lib/media";
 import { resolveReviewer, reviewerSchema } from "@/lib/reviewer";
 import { cleanCmsHtml } from "@/lib/cmsHtml";
+import { fixReferenceLinks } from "@/lib/references";
+import { h1For } from "@/lib/h1-overrides";
 import { isOptimizableImage } from "@/lib/image-hosts";
 import { site } from "@/lib/site";
 import PostCard from "@/components/PostCard";
@@ -124,7 +126,8 @@ export default async function ClarionArticlePage({
       !getDoc(path.slice(1)),
   });
   // Inject heading ids + build the "On this page" TOC from the raw body_html.
-  const { html: bodyHtml, toc } = processBodyHtml(cleaned);
+  // References whose link text is a bare URL get their citation as the text.
+  const { html: bodyHtml, toc } = processBodyHtml(fixReferenceLinks(cleaned));
 
   return (
     <>
@@ -198,7 +201,7 @@ export default async function ClarionArticlePage({
           <span className="rounded-full bg-teal/20 px-3 py-1 text-xs font-semibold text-teal-bright">
             {category}
           </span>
-          <h1 className="mt-4 max-w-4xl text-3xl leading-[1.08] md:text-5xl">{post.title}</h1>
+          <h1 className="mt-4 max-w-4xl text-3xl leading-[1.08] md:text-5xl">{h1For(`/blog/${slug}`, post.title)}</h1>
           <div className="max-w-4xl text-cream/85">
             <ArticleByline byline={byline} />
           </div>
